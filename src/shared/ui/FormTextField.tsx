@@ -1,4 +1,4 @@
-import { Feather } from '@expo/vector-icons';
+import Feather from '@expo/vector-icons/Feather';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
 import { Controller, type Control, type FieldValues, type Path } from 'react-hook-form';
@@ -54,7 +54,7 @@ export const FormTextField = <T extends FieldValues>({
               onBlur={onBlur}
               secureTextEntry={hidden}
               placeholderTextColor={colors.textMuted}
-              style={[styles.input, typography.body, { color: colors.text }]}
+              style={[styles.input, { fontFamily: typography.body.fontFamily, fontSize: typography.body.fontSize, color: colors.text }]}
             />
             {secure ? (
               <Pressable

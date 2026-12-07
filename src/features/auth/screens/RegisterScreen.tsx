@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { AuthScreenProps } from '../../../navigation/types';
 import { useTheme } from '../../../shared/theme/ThemeProvider';
-import { MIN_TOUCH } from '../../../shared/theme/tokens';
+import { fonts, MIN_TOUCH } from '../../../shared/theme/tokens';
 import { AppButton } from '../../../shared/ui/AppButton';
 import { FormTextField } from '../../../shared/ui/FormTextField';
 import { Screen } from '../../../shared/ui/Screen';
@@ -100,7 +100,7 @@ export const RegisterScreen = ({ navigation }: AuthScreenProps<'Register'>) => {
 
         <Pressable accessibilityRole="link" onPress={() => navigation.goBack()} style={styles.link}>
           <Text style={[typography.body, { color: colors.textMuted }]}>
-            Already have an account? <Text style={{ color: colors.primary, fontWeight: '700' }}>Log in</Text>
+            Already have an account? <Text style={{ color: colors.primary, fontFamily: fonts.bold }}>Log in</Text>
           </Text>
         </Pressable>
       </View>

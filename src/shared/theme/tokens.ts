@@ -22,6 +22,17 @@ export const palette = {
   white: '#FFFFFF',
 } as const;
 
+/**
+ * Brand surface used by the splash and welcome screens in both themes.
+ * Deeper than `primary` so white body text passes WCAG AA (about 5:1).
+ * Must match the native splash backgroundColor in app.json.
+ */
+export const brand = {
+  background: palette.green600,
+  onBackground: palette.white,
+  onBackgroundMuted: 'rgba(255,255,255,0.85)',
+} as const;
+
 export interface ThemeColors {
   background: string;
   surface: string;
@@ -79,6 +90,14 @@ export const spacing = {
   xxl: 32,
 } as const;
 
+/** Durations kept in one place so every animation shares the same rhythm. */
+export const motion = {
+  fast: 120,
+  base: 220,
+  slow: 380,
+  toastDuration: 4000,
+} as const;
+
 export const radius = {
   sm: 6,
   md: 12,
@@ -86,12 +105,27 @@ export const radius = {
   pill: 999,
 } as const;
 
+/**
+ * Plus Jakarta Sans, one family for the whole app (loaded in App.tsx).
+ * Android ignores fontWeight for custom fonts, so every weight is its own family name:
+ * use these instead of fontWeight anywhere text needs to be bolder.
+ */
+export const fonts = {
+  regular: 'PlusJakartaSans_400Regular',
+  medium: 'PlusJakartaSans_500Medium',
+  semibold: 'PlusJakartaSans_600SemiBold',
+  bold: 'PlusJakartaSans_700Bold',
+  extrabold: 'PlusJakartaSans_800ExtraBold',
+} as const;
+
 export const typography = {
-  title: { fontSize: 24, fontWeight: '700' },
-  heading: { fontSize: 18, fontWeight: '700' },
-  body: { fontSize: 15, fontWeight: '400' },
-  bodyBold: { fontSize: 15, fontWeight: '600' },
-  caption: { fontSize: 13, fontWeight: '400' },
+  hero: { fontSize: 28, lineHeight: 34, fontFamily: fonts.extrabold, letterSpacing: -0.5 },
+  title: { fontSize: 22, lineHeight: 28, fontFamily: fonts.bold, letterSpacing: -0.3 },
+  heading: { fontSize: 17, lineHeight: 22, fontFamily: fonts.bold, letterSpacing: -0.2 },
+  overline: { fontSize: 11, lineHeight: 14, fontFamily: fonts.bold, letterSpacing: 0.8, textTransform: 'uppercase' },
+  body: { fontSize: 15, lineHeight: 22, fontFamily: fonts.regular },
+  bodyBold: { fontSize: 15, lineHeight: 22, fontFamily: fonts.semibold },
+  caption: { fontSize: 13, lineHeight: 18, fontFamily: fonts.medium },
 } as const;
 
 /** Minimum touch target (44pt iOS / 48dp Android): we use 48 everywhere. */

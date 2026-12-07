@@ -1,11 +1,11 @@
-import { Feather } from '@expo/vector-icons';
+import Feather from '@expo/vector-icons/Feather';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { AuthScreenProps } from '../../../navigation/types';
 import { useTheme } from '../../../shared/theme/ThemeProvider';
-import { MIN_TOUCH } from '../../../shared/theme/tokens';
+import { fonts, MIN_TOUCH } from '../../../shared/theme/tokens';
 import { AppButton } from '../../../shared/ui/AppButton';
 import { FormTextField } from '../../../shared/ui/FormTextField';
 import { Screen } from '../../../shared/ui/Screen';
@@ -37,9 +37,10 @@ export const LoginScreen = ({ navigation, route }: AuthScreenProps<'Login'>) => 
         <View style={[styles.logo, { backgroundColor: colors.primarySoft, borderRadius: radius.lg }]}>
           <Feather name="activity" size={32} color={colors.primary} />
         </View>
-        <Text style={[typography.title, { color: colors.text }]}>Scoreline</Text>
-        <Text style={[typography.body, { color: colors.textMuted }]}>
-          Sign in to discover teams worldwide
+        <Text style={[typography.overline, { color: colors.primary }]}>Scoreline</Text>
+        <Text style={[typography.hero, styles.centerText, { color: colors.text }]}>Every club. One feed.</Text>
+        <Text style={[typography.body, styles.centerText, { color: colors.textMuted }]}>
+          Log in to scout teams from 21 leagues and keep a shortlist of your favourites.
         </Text>
       </View>
 
@@ -94,7 +95,7 @@ export const LoginScreen = ({ navigation, route }: AuthScreenProps<'Login'>) => 
           style={[styles.link, { borderRadius: radius.md, backgroundColor: colors.surfaceAlt, padding: spacing.md }]}
         >
           <Text style={[typography.caption, { color: colors.textMuted, textAlign: 'center' }]}>
-            Demo account: <Text style={{ color: colors.text, fontWeight: '600' }}>emilys / emilyspass</Text> (tap to fill)
+            Demo account: <Text style={{ color: colors.text, fontFamily: fonts.semibold }}>emilys / emilyspass</Text> (tap to fill)
           </Text>
         </Pressable>
 
@@ -105,7 +106,7 @@ export const LoginScreen = ({ navigation, route }: AuthScreenProps<'Login'>) => 
           testID="go-register"
         >
           <Text style={[typography.body, { color: colors.textMuted }]}>
-            New here? <Text style={{ color: colors.primary, fontWeight: '700' }}>Create an account</Text>
+            New here? <Text style={{ color: colors.primary, fontFamily: fonts.bold }}>Create an account</Text>
           </Text>
         </Pressable>
       </View>
@@ -118,5 +119,6 @@ const styles = StyleSheet.create({
   logo: { width: 64, height: 64, alignItems: 'center', justifyContent: 'center' },
   banner: { flexDirection: 'row', gap: 8, alignItems: 'center' },
   flex: { flex: 1 },
+  centerText: { textAlign: 'center' },
   link: { minHeight: MIN_TOUCH, alignItems: 'center', justifyContent: 'center' },
 });

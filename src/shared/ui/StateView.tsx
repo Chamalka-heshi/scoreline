@@ -1,4 +1,4 @@
-import { Feather } from '@expo/vector-icons';
+import Feather from '@expo/vector-icons/Feather';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { useTheme } from '../theme/ThemeProvider';
@@ -19,6 +19,12 @@ type Props =
 export const StateView = (props: Props) => {
   const { colors, spacing, typography } = useTheme();
 
+  const iconBubble = (name: keyof typeof Feather.glyphMap, tint: string, bg: string) => (
+    <View style={[styles.bubble, { backgroundColor: bg, marginBottom: spacing.xs }]}>
+      <Feather name={name} size={32} color={tint} />
+    </View>
+  );
+
   return (
     <View style={[styles.container, { padding: spacing.xl, gap: spacing.md }]} testID={`state-${props.kind}`}>
       {props.kind === 'loading' ? (
@@ -32,8 +38,8 @@ export const StateView = (props: Props) => {
 
       {props.kind === 'error' ? (
         <>
-          <Feather name="wifi-off" size={40} color={colors.danger} />
-          <Text style={[typography.heading, { color: colors.text }]}>Something went wrong</Text>
+          {iconBubble('wifi-off', colors.danger, colors.dangerSoft)}
+          <Text style={[typography.title, { color: colors.text }]}>That didn’t load</Text>
           <Text style={[typography.body, styles.center, { color: colors.textMuted }]}>{props.message}</Text>
           <AppButton title="Try again" icon="refresh-cw" onPress={props.onRetry} testID="retry-button" />
         </>
@@ -41,8 +47,8 @@ export const StateView = (props: Props) => {
 
       {props.kind === 'empty' ? (
         <>
-          <Feather name={props.icon ?? 'inbox'} size={40} color={colors.textMuted} />
-          <Text style={[typography.heading, { color: colors.text }]}>{props.title}</Text>
+          {iconBubble(props.icon ?? 'inbox', colors.primary, colors.primarySoft)}
+          <Text style={[typography.title, styles.center, { color: colors.text }]}>{props.title}</Text>
           <Text style={[typography.body, styles.center, { color: colors.textMuted }]}>{props.message}</Text>
           {props.action ? (
             <AppButton title={props.action.title} variant="secondary" onPress={props.action.onPress} />
@@ -55,5 +61,6 @@ export const StateView = (props: Props) => {
 
 const styles = StyleSheet.create({
   container: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  center: { textAlign: 'center' },
+  center: { textAlign: 'center', maxWidth: 360 },
+  bubble: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center' },
 });
