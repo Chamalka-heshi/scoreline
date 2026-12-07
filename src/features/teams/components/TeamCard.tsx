@@ -1,12 +1,15 @@
-import { Feather } from '@expo/vector-icons';
+import Feather from '@expo/vector-icons/Feather';
 import { memo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { useTheme } from '../../../shared/theme/ThemeProvider';
+import { PressableScale } from '../../../shared/ui/PressableScale';
+import { Skeleton } from '../../../shared/ui/Skeleton';
 import { FavouriteButton } from '../../favourites/components/FavouriteButton';
 import { useIsFavourite, useToggleFavourite } from '../../favourites/hooks/useFavourite';
 import type { FavouriteTeam } from '../../favourites/store/favouritesSlice';
 import type { Team } from '../types';
+import { sportIcon, sportLabel } from '../utils/sports';
 import { TeamBadge } from './TeamBadge';
 
 interface Props {
@@ -14,66 +17,75 @@ interface Props {
   onPress: (teamId: string) => void;
 }
 
-const SPORT_ICONS: Record<string, keyof typeof Feather.glyphMap> = {
-  Soccer: 'circle',
-  Basketball: 'target',
-  'American Football': 'shield',
-  Baseball: 'disc',
-  'Ice Hockey': 'zap',
-  Cricket: 'award',
-};
-
 /** Card used by both the Home feed and the Favourites tab. */
 const TeamCardComponent = ({ team, onPress }: Props) => {
   const { colors, spacing, radius, typography } = useTheme();
   const isFavourite = useIsFavourite(team.id);
   const toggleFavourite = useToggleFavourite();
-  const description = 'description' in team ? team.description : null;
 
   return (
-    <Pressable
+    <PressableScale
       accessibilityRole="button"
-      accessibilityLabel={`${team.name}, ${team.league}`}
+      accessibilityLabel={`${team.name}, ${sportLabel(team.sport)}, ${team.league}`}
       accessibilityHint="Opens team details"
       onPress={() => onPress(team.id)}
       testID={`team-card-${team.id}`}
-      style={({ pressed }) => [
+      style={[
         styles.card,
         {
-          backgroundColor: pressed ? colors.surfaceAlt : colors.surface,
+          backgroundColor: colors.surface,
           borderColor: colors.border,
           borderRadius: radius.lg,
-          padding: spacing.md,
+          paddingVertical: spacing.md,
+          paddingLeft: spacing.md,
+          paddingRight: spacing.xs,
           gap: spacing.md,
         },
       ]}
     >
       <TeamBadge uri={team.badgeUrl} />
 
-      <View style={[styles.body, { gap: spacing.xs }]}>
-        <Text style={[typography.bodyBold, { color: colors.text }]} numberOfLines={1}>
+      <View style={[styles.body, { gap: 2 }]}>
+        <Text style={[typography.heading, { color: colors.text }]} numberOfLines={1}>
           {team.name}
         </Text>
         <View style={[styles.meta, { gap: spacing.xs }]}>
-          <Feather name={SPORT_ICONS[team.sport] ?? 'activity'} size={12} color={colors.primary} />
-          <Text style={[typography.caption, { color: colors.primary }]} numberOfLines={1}>
-            {team.sport} · {team.country}
+          <Feather name={sportIcon(team.sport)} size={12} color={colors.textMuted} />
+          <Text style={[typography.caption, styles.shrink, { color: colors.textMuted }]} numberOfLines={1}>
+            {sportLabel(team.sport)} · {team.country}
           </Text>
         </View>
-        <Text style={[typography.caption, { color: colors.textMuted }]} numberOfLines={description ? 2 : 1}>
-          {description ?? team.league}
-        </Text>
       </View>
 
       <FavouriteButton active={isFavourite} teamName={team.name} onPress={() => toggleFavourite(team)} />
-    </Pressable>
+    </PressableScale>
   );
 };
 
 export const TeamCard = memo(TeamCardComponent);
 
+/** Same footprint as a real card, so nothing jumps when data arrives. */
+export const TeamCardSkeleton = () => {
+  const { colors, spacing, radius } = useTheme();
+  return (
+    <View
+      style={[
+        styles.card,
+        { backgroundColor: colors.surface, borderColor: colors.border, borderRadius: radius.lg, padding: spacing.md, gap: spacing.md },
+      ]}
+    >
+      <Skeleton width={56} height={56} radius={radius.md} />
+      <View style={[styles.body, { gap: spacing.sm }]}>
+        <Skeleton width="60%" height={16} />
+        <Skeleton width="40%" height={12} />
+      </View>
+    </View>
+  );
+};
+
 const styles = StyleSheet.create({
   card: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, flex: 1 },
   body: { flex: 1 },
   meta: { flexDirection: 'row', alignItems: 'center' },
+  shrink: { flexShrink: 1 },
 });

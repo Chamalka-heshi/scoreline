@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 
 import { useAppDispatch } from '../../../app/hooks';
 import { teamsApi, useGetTeamsFeedQuery } from '../api/teamsApi';
-import { FIRST_PAGE } from '../utils/pagination';
+import { FIRST_PAGE, getLeagueForPage, LEAGUE_PAGES } from '../utils/pagination';
 
 /**
  * Encapsulates the infinite-scroll behaviour so the screen only renders:
@@ -53,6 +53,11 @@ export const useTeamsFeed = () => {
     isLoadMoreError: isError && teams.length > 0,
     isLoadingMore,
     isRefreshing,
+    /** Progress through the league "pages", shown in the Home header. */
+    leaguesLoaded: data ? data.page + 1 : 0,
+    totalLeagues: LEAGUE_PAGES.length,
+    /** The league the next scroll will bring in, for the "up next" hint. */
+    nextLeague: data?.hasMore ? getLeagueForPage(data.page + 1) : undefined,
     loadMore,
     refresh,
     retry: refetch,

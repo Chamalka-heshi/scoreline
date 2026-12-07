@@ -1,4 +1,4 @@
-import { Feather } from '@expo/vector-icons';
+import Feather from '@expo/vector-icons/Feather';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { useTheme } from '../../../shared/theme/ThemeProvider';
@@ -9,18 +9,22 @@ interface Props {
   isError: boolean;
   hasMore: boolean;
   count: number;
+  /** League currently being fetched, so the footer can say what's coming. */
+  nextLeague?: string;
   onRetry: () => void;
 }
 
 /** Bottom of the infinite list: "loading more", inline retry, or end marker. */
-export const FeedFooter = ({ isLoadingMore, isError, hasMore, count, onRetry }: Props) => {
+export const FeedFooter = ({ isLoadingMore, isError, hasMore, count, nextLeague, onRetry }: Props) => {
   const { colors, spacing, typography } = useTheme();
 
   if (isLoadingMore) {
     return (
       <View style={[styles.row, { padding: spacing.lg, gap: spacing.sm }]} testID="loading-more">
         <ActivityIndicator color={colors.primary} />
-        <Text style={[typography.caption, { color: colors.textMuted }]}>Loading more teams…</Text>
+        <Text style={[typography.caption, { color: colors.textMuted }]}>
+          {nextLeague ? `Loading ${nextLeague}…` : 'Loading more teams…'}
+        </Text>
       </View>
     );
   }
@@ -39,7 +43,7 @@ export const FeedFooter = ({ isLoadingMore, isError, hasMore, count, onRetry }: 
       <View style={[styles.row, { padding: spacing.xl, gap: spacing.sm }]}>
         <Feather name="check-circle" size={16} color={colors.textMuted} />
         <Text style={[typography.caption, { color: colors.textMuted }]}>
-          You’ve seen all {count} teams
+          That’s every league: {count} teams. Pull down to start over.
         </Text>
       </View>
     );
