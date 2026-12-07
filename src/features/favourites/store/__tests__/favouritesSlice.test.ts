@@ -1,5 +1,6 @@
 import reducer, {
   favouriteRemoved,
+  favouriteRestored,
   favouritesHydrated,
   favouriteToggled,
   initialFavouritesState,
@@ -43,5 +44,19 @@ describe('favouritesSlice', () => {
     const state = reducer(initialFavouritesState, favouritesHydrated([team('1'), team('2'), team('1')]));
     expect(state.ids).toEqual(['1', '2']);
     expect(state.hydrated).toBe(true);
+  });
+
+  it('undo puts a removed team back where it was', () => {
+    let state = reducer(initialFavouritesState, favouritesHydrated([team('a'), team('b'), team('c')]));
+    state = reducer(state, favouriteToggled(team('b')));
+    expect(state.ids).toEqual(['a', 'c']);
+    state = reducer(state, favouriteRestored({ team: team('b'), index: 1 }));
+    expect(state.ids).toEqual(['a', 'b', 'c']);
+  });
+
+  it('undo is ignored if the team was already re-added', () => {
+    let state = reducer(initialFavouritesState, favouriteToggled(team('1')));
+    state = reducer(state, favouriteRestored({ team: team('1'), index: 0 }));
+    expect(state.ids).toEqual(['1']);
   });
 });

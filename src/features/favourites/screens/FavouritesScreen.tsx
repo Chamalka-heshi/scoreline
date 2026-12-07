@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react';
-import { FlatList, StyleSheet, View, type ListRenderItem } from 'react-native';
+import { FlatList, StyleSheet, Text, View, type ListRenderItem } from 'react-native';
 
 import { useAppSelector } from '../../../app/hooks';
 import type { FavouritesScreenProps } from '../../../navigation/types';
@@ -10,11 +10,10 @@ import { TeamCard } from '../../teams/components/TeamCard';
 import type { FavouriteTeam } from '../store/favouritesSlice';
 
 export const FavouritesScreen = ({ navigation }: FavouritesScreenProps<'FavouritesList'>) => {
-  const { colors, spacing } = useTheme();
+  const { colors, spacing, typography } = useTheme();
   const columns = useColumns();
   const { ids, byId } = useAppSelector((s) => s.favourites);
   const favourites = useMemo(() => ids.map((id) => byId[id]), [ids, byId]);
-
   const openTeam = useCallback(
     (teamId: string) => navigation.navigate('TeamDetails', { teamId }),
     [navigation],
@@ -39,13 +38,20 @@ export const FavouritesScreen = ({ navigation }: FavouritesScreenProps<'Favourit
       numColumns={columns}
       style={{ backgroundColor: colors.background }}
       contentContainerStyle={[styles.content, { padding: spacing.md }]}
+      ListHeaderComponent={
+        favourites.length > 0 ? (
+          <Text style={[typography.caption, { color: colors.textMuted, paddingHorizontal: spacing.xs, paddingBottom: spacing.sm }]}>
+            {favourites.length === 1 ? '1 team' : `${favourites.length} teams`} · newest first
+          </Text>
+        ) : undefined
+      }
       ListEmptyComponent={
         <StateView
           kind="empty"
           icon="star"
-          title="No favourites yet"
-          message="Tap the star on any team to save it here. Favourites are kept even after you close the app."
-          action={{ title: 'Browse teams', onPress: () => navigation.navigate('HomeTab', { screen: 'Teams' }) }}
+          title="Your shortlist is empty"
+          message="Star a team on Home and it shows up here, even after you close the app."
+          action={{ title: 'Find a team', onPress: () => navigation.navigate('HomeTab', { screen: 'Teams' }) }}
         />
       }
     />

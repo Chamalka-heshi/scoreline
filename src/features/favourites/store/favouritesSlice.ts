@@ -51,6 +51,14 @@ const favouritesSlice = createSlice({
       delete state.byId[action.payload];
       state.ids = state.ids.filter((id) => id !== action.payload);
     },
+    /** Undo for a removal: puts the team back at the position it was taken from. */
+    favouriteRestored(state, action: PayloadAction<{ team: FavouriteTeam; index: number }>) {
+      const { team, index } = action.payload;
+      if (state.byId[team.id]) return;
+      state.byId[team.id] = team;
+      const at = Math.min(Math.max(index, 0), state.ids.length);
+      state.ids.splice(at, 0, team.id);
+    },
     favouritesHydrated(state, action: PayloadAction<FavouriteTeam[]>) {
       state.ids = [];
       state.byId = {};
@@ -65,5 +73,6 @@ const favouritesSlice = createSlice({
   },
 });
 
-export const { favouriteToggled, favouriteRemoved, favouritesHydrated } = favouritesSlice.actions;
+export const { favouriteToggled, favouriteRemoved, favouriteRestored, favouritesHydrated } =
+  favouritesSlice.actions;
 export default favouritesSlice.reducer;
