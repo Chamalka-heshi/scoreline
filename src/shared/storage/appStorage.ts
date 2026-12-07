@@ -4,6 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 export const STORAGE_KEYS = {
   favourites: 'scoreline.favourites.v1',
   themeMode: 'scoreline.themeMode.v1',
+  onboardingSeen: 'scoreline.onboardingSeen.v1',
 } as const;
 
 export const readJson = async <T>(key: string): Promise<T | null> => {

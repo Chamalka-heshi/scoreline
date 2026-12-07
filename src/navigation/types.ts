@@ -2,8 +2,12 @@ import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { CompositeScreenProps, NavigatorScreenParams } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-/** Unauthenticated flow. Login can receive a just-registered username to prefill. */
+/**
+ * Unauthenticated flow. Welcome is the first-launch intro (shown once).
+ * Login can receive a just-registered username to prefill.
+ */
 export type AuthStackParamList = {
+  Welcome: undefined;
   Login: { registeredUsername?: string } | undefined;
   Register: undefined;
 };

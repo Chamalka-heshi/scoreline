@@ -2,10 +2,12 @@ import { createListenerMiddleware, isAnyOf } from '@reduxjs/toolkit';
 
 import {
   favouriteRemoved,
+  favouriteRestored,
   favouritesHydrated,
   favouriteToggled,
   type FavouriteTeam,
 } from '../features/favourites/store/favouritesSlice';
+import { onboardingCompleted, onboardingHydrated } from '../features/onboarding/store/onboardingSlice';
 import { readJson, STORAGE_KEYS, writeJson } from '../shared/storage/appStorage';
 import { themeModeSet, type ThemeMode } from '../shared/theme/themeSlice';
 
@@ -22,7 +24,7 @@ interface PersistedSlices {
 }
 
 persistenceListener.startListening({
-  matcher: isAnyOf(favouriteToggled, favouriteRemoved),
+  matcher: isAnyOf(favouriteToggled, favouriteRemoved, favouriteRestored),
   effect: async (_action, api) => {
     const { favourites } = api.getState() as PersistedSlices;
     const ordered = favourites.ids.map((id) => favourites.byId[id]);
@@ -37,17 +39,32 @@ persistenceListener.startListening({
   },
 });
 
+persistenceListener.startListening({
+  actionCreator: onboardingCompleted,
+  effect: async () => {
+    await writeJson(STORAGE_KEYS.onboardingSeen, true);
+  },
+});
+
 const isThemeMode = (value: unknown): value is ThemeMode =>
   value === 'system' || value === 'light' || value === 'dark';
 
-/** Loads persisted favourites + theme into the store on launch. */
-export const hydratePersistedState = async (
-  dispatch: (action: ReturnType<typeof favouritesHydrated> | ReturnType<typeof themeModeSet>) => unknown,
-): Promise<void> => {
-  const [favourites, mode] = await Promise.all([
+type HydrationAction =
+  | ReturnType<typeof favouritesHydrated>
+  | ReturnType<typeof themeModeSet>
+  | ReturnType<typeof onboardingHydrated>;
+
+/**
+ * Loads persisted favourites, theme and the onboarding flag on launch.
+ * favouritesHydrated is dispatched last because the app treats it as "storage is ready".
+ */
+export const hydratePersistedState = async (dispatch: (action: HydrationAction) => unknown): Promise<void> => {
+  const [favourites, mode, onboardingSeen] = await Promise.all([
     readJson<FavouriteTeam[]>(STORAGE_KEYS.favourites),
     readJson<unknown>(STORAGE_KEYS.themeMode),
+    readJson<unknown>(STORAGE_KEYS.onboardingSeen),
   ]);
-  dispatch(favouritesHydrated(Array.isArray(favourites) ? favourites : []));
+  dispatch(onboardingHydrated(onboardingSeen === true));
   if (isThemeMode(mode)) dispatch(themeModeSet(mode));
+  dispatch(favouritesHydrated(Array.isArray(favourites) ? favourites : []));
 };

@@ -4,6 +4,7 @@ import { setupListeners } from '@reduxjs/toolkit/query';
 import { authApi } from '../features/auth/api/authApi';
 import authReducer from '../features/auth/store/authSlice';
 import favouritesReducer from '../features/favourites/store/favouritesSlice';
+import onboardingReducer from '../features/onboarding/store/onboardingSlice';
 import { teamsApi } from '../features/teams/api/teamsApi';
 import themeReducer from '../shared/theme/themeSlice';
 import { persistenceListener } from './persistence';
@@ -12,6 +13,7 @@ export const rootReducer = combineReducers({
   auth: authReducer,
   favourites: favouritesReducer,
   theme: themeReducer,
+  onboarding: onboardingReducer,
   [authApi.reducerPath]: authApi.reducer,
   [teamsApi.reducerPath]: teamsApi.reducer,
 });
