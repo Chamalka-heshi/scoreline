@@ -94,10 +94,10 @@ export const ProfileScreen = () => {
                     styles.segment,
                     {
                       borderRadius: radius.sm + 2,
-                      backgroundColor: selected ? colors.surface : 'transparent',
+                      // Soft brand tint reads as "chosen" in both themes (a surface colour looked sunken in dark mode).
+                      backgroundColor: selected ? colors.primarySoft : 'transparent',
                       gap: spacing.xs,
                     },
-                    selected && styles.segmentShadow,
                   ]}
                 >
                   <Feather name={option.icon} size={16} color={selected ? colors.primary : colors.textMuted} />
@@ -127,11 +127,4 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   segmented: { flexDirection: 'row' },
   segment: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', minHeight: MIN_TOUCH },
-  segmentShadow: {
-    shadowColor: '#000',
-    shadowOpacity: 0.08,
-    shadowRadius: 4,
-    shadowOffset: { width: 0, height: 1 },
-    elevation: 2,
-  },
 });

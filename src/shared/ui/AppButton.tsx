@@ -31,7 +31,8 @@ export const AppButton = ({
   const palette = {
     primary: { bg: colors.primary, pressed: colors.primaryPressed, fg: colors.onPrimary, border: colors.primary },
     secondary: { bg: colors.surface, pressed: colors.surfaceAlt, fg: colors.text, border: colors.border },
-    danger: { bg: colors.dangerSoft, pressed: colors.dangerSoft, fg: colors.danger, border: colors.danger },
+    // Outlined: destructive but calm. The soft red fill only shows while pressed.
+    danger: { bg: 'transparent', pressed: colors.dangerSoft, fg: colors.danger, border: colors.danger },
   }[variant];
 
   return (
