@@ -25,7 +25,7 @@ Taken on an iPhone running the app in Expo Go (dark mode).
   <tr>
     <td><img src="docs/screenshots/splash.png" alt="Animated splash screen" width="220" /></td>
     <td><img src="docs/screenshots/login.jpg" alt="Login screen with validation and demo account" width="220" /></td>
-    <td><img src="docs/screenshots/home.jpg" alt="Home feed with league progress and sport filters" width="220" /></td>
+    <td><img src="docs/screenshots/home.jpg" alt="Home feed with greeting, league progress, sport filters and saved favourites" width="220" /></td>
   </tr>
   <tr>
     <th>Team details</th>
@@ -38,13 +38,13 @@ Taken on an iPhone running the app in Expo Go (dark mode).
     <td><img src="docs/screenshots/infinite-scroll.png" alt="Bottom of the feed loading the NFL page, with back-to-top button" width="220" /></td>
   </tr>
   <tr>
-    <th>Favourites (empty state)</th>
     <th>Profile</th>
+    <th></th>
     <th></th>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/favourites-empty.jpg" alt="Favourites empty state with call to action" width="220" /></td>
     <td><img src="docs/screenshots/profile.png" alt="Profile with favourites count, theme selector and logout" width="220" /></td>
+    <td></td>
     <td></td>
   </tr>
 </table>
